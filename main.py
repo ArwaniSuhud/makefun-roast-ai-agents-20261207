@@ -8,10 +8,16 @@ Pure stdlib only.
 import os
 
 ROAST = (
-    "Your 'fully autonomous' AI agent still needs a human babysitter "
+    "Your 'fully autonomous' AI agent still needs a babysitter "
     "to approve every click, fix every hallucination, "
     "and apologize for the invoice."
 )
+
+# Entry rules: exactly one line, one sentence, 1-160 chars, UTF-8.
+assert ROAST == ROAST.strip(), "roast must not have leading/trailing whitespace"
+assert "\n" not in ROAST, "roast must be a single line"
+assert 1 <= len(ROAST) <= 160, f"roast must be 1-160 chars, got {len(ROAST)}"
+assert ROAST.endswith(".") and ROAST.count(".") == 1, "roast must be one sentence"
 
 
 def main():
